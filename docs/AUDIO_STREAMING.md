@@ -1,0 +1,7 @@
+# Audio streaming
+Host -> guest, over the encrypted TCP session: guests request byte ranges (`want`), the host answers with CRC-checked 32 KB chunks (host `serveWant`, at most 8 concurrent transfers). Compressed files are sent as-is (no PCM expansion).
+Guest data plane: `RangeSet` tracks received bytes; `ChunkPlanner` requests in order from just behind the playhead, never more than 3 MB ahead, at most 96 KB in flight; holes behind the playhead are filled last. Storage is a cache file (deleted on leaving). A track is playable when the first 256 KB (or 25%/512 KB) are contiguous; the complete file is SHA-256 verified against the host's hash (corrupt -> discard and refetch). ExoPlayer reads through a DataSource that blocks (bounded 20 s) until the bytes it needs have arrived.
+Why TCP: control and data share one authenticated stream; loss recovery comes for free. Cost: bulk data queues ahead of clock replies (see CLOCK_SYNCHRONIZATION).
+Real-device bugs found and fixed: (a) the planner was always given playhead 0 and stopped fetching at ~4 MB (24 s of a WAV) so playback starved; (b) Nagle/delayed ACK limited throughput to ~130 KB/s. Tests added for both.
+Formats: whatever Android's decoders support (MP3/AAC/M4A/FLAC/OGG/WAV via ExoPlayer; verified with WAV only on the phone). Desktop peer: 16-bit PCM WAV only. Memory is bounded: no whole-file buffers; per-track cache file.
+Not implemented: UDP/loss-tolerant streaming, adaptive bitrate, resuming mid-file after the host restarts, seeking before data arrives (the player waits for the bytes).

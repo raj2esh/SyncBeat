@@ -1,0 +1,7 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05060d;display:flex;gap:28px;padding:28px;font-family:"Inter","Segoe UI",system-ui,sans-serif;color:#eef0ff;width:900px}
+.phone{width:400px;height:860px;border-radius:44px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.12);flex:none}
+.tabs{position:absolute;bottom:0;left:0;right:0;height:84px;display:flex;justify-content:space-around;align-items:center;padding-bottom:14px}
+.tabs i{font-style:normal;font-size:11px;opacity:.6;text-align:center}
+.tabs i b{display:block;font-size:20px;margin-bottom:2px;font-weight:400}
+.tabs i.on{opacity:1}

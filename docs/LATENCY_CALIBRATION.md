@@ -1,0 +1,11 @@
+# Latency calibration
+Every phone has a different speaker/DAC delay and software cannot see it. Per-device calibration (Devices tab, +-200 ms): positive = this phone is audible later than reported, so playback starts earlier.
+The start lead (play() -> sound) is a fixed 100 ms: an earlier version learned it from the position sensor, which is +-100 ms noisy on this phone, so it was removed.
+Acoustic workflow (tools/acoustic.sh): the laptop plays 1.6 kHz bursts, the phone plays 2.6 kHz bursts (channel select), both every 500 ms; the laptop microphone records; tools/acoustic_analyze.py cross-correlates burst envelopes per beat -> dt = phone - laptop in ms. Enter -dt as the phone's calibration and repeat.
+Measured on this phone/laptop: calibration 0 -> -30.3 and -23.1 ms; -6 -> -5.1; -12 -> unreliable; -23 -> +20.7 and +20.0. The mapping is NOT linear (start-time jitter and sensor behaviour), so calibration must be iterated against measurements, and run-to-run start jitter is about +-7 ms. A microphone-free "tap along" calibration is not implemented.
+
+
+**Update after phone+tablet runs:** calibration moves the offset but the start offset itself varies by tens of milliseconds between runs on the same settings (tablet +11 ms: -54.0 and -7.4 ms). Treat calibration as a rough per-device correction, not a guarantee, until a precise audible-position source is implemented (see ACOUSTIC_TEST_REPORT).
+
+## Live per-device fine-tune (added)
+The host can now retune any guest's sound delay while listening: Devices tab -> guest card -> SOUND DELAY with -10/-1/+1/+10 ms nudges (protocol `SetLatency`, clamped to +-300 ms). The guest stores the value, re-aligns playback immediately (a seek to the timeline position) and reports it back in its status so the host sees the current value. Each phone can also set its own value (slider, applied live). A built-in "Calibration beat" click track (Music tab) makes aligning by ear easy. Because the start offset varies between runs (see ACOUSTIC_TEST_REPORT), this post-start trim is the practical way to correct it. Verified by an integration test over real TCP (host sets 37 ms -> guest applies it and reports 37; 9999 is clamped to 300); NOT yet verified between two real phones, and the beat import button is not yet verified on a device.

@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css><style>
+.phone{background:linear-gradient(#0b0d12,#111520);font-family:"JetBrains Mono","SFMono-Regular",ui-monospace,monospace}
+.pad{padding:56px 20px 0}
+.label{font-size:10px;letter-spacing:2.5px;color:#7a86a8;text-transform:uppercase}
+h1{font-size:26px;letter-spacing:-1px;margin-top:4px}
+.panel{border:1px solid #232a3d;background:linear-gradient(#141926,#10141f);border-radius:10px;padding:14px;margin-top:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.scope{height:120px;position:relative;background:#06080c;border-radius:8px;border:1px solid #1b2232;overflow:hidden;background-image:linear-gradient(#0f1522 1px,transparent 1px),linear-gradient(90deg,#0f1522 1px,transparent 1px);background-size:20px 20px}
+.scope svg{position:absolute;inset:0;width:100%;height:100%}
+.led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22d3ee;box-shadow:0 0 10px #22d3ee;margin-right:8px;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.35}}
+.btn{padding:14px;text-align:center;border-radius:8px;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.go{background:#22d3ee;color:#04141a;box-shadow:0 0 24px rgba(34,211,238,.45)}.ghost{border:1px solid #2e3852;color:#c8d2f0}
+.vu{display:flex;gap:3px;align-items:flex-end;height:46px}.vu span{flex:1;background:linear-gradient(#ef4444,#f59e0b 25%,#22d3ee 55%);border-radius:1px;animation:v 1s ease-in-out infinite}@keyframes v{0%,100%{height:12px}50%{height:44px}}
+.tr{display:flex;justify-content:space-between;font-size:12px;padding:9px 0;border-bottom:1px solid #1d2435;color:#b4bedb}.tr b{color:#e8ecff}.ok{color:#34d399}
+.tabs{background:#0b0d12;border-top:1px solid #232a3d}
+.knob{width:200px;height:200px;border-radius:50%;margin:28px auto 0;background:conic-gradient(#22d3ee 0 38%,#232a3d 38% 100%);display:flex;align-items:center;justify-content:center}.knob div{width:172px;height:172px;border-radius:50%;background:radial-gradient(#1a2133,#0b0e16);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #2a3350}
+</style>
+<div class=phone><div class=pad><div class=label>SyncBeat · session console</div><h1>Friday Night</h1>
+<div class=panel><div class=scope><svg viewBox="0 0 340 120"><path d="M0 60 Q20 10 40 60 T80 60 T120 60 T160 60 T200 60 T240 60 T280 60 T320 60" stroke="#22d3ee" fill=none stroke-width=2 /><path d="M0 60 Q20 100 40 60 T80 60 T120 60 T160 60 T200 60 T240 60 T280 60 T320 60" stroke="#a855f7" fill=none stroke-width=2 opacity=.8 /></svg></div>
+<div style="display:flex;justify-content:space-between;margin-top:10px" class=label><span><i class=led></i>locked</span><span>offset +1.8 ms · σ 2.1</span></div></div>
+<div class=panel><div class=label>Participants</div><div class=tr><b>Pixel 8</b><span class=ok>● synced</span><span>+0.6 ms</span></div><div class=tr><b>iPhone 15</b><span class=ok>● synced</span><span>−1.2 ms</span></div><div class=tr><b>Galaxy A14</b><span style=color:#f59e0b>● recovering</span><span>+11 ms</span></div></div>
+<div style="display:flex;gap:10px;margin-top:14px"><div class="btn go" style=flex:1>Create room</div><div class="btn ghost" style=flex:1>Join</div></div></div>
+<div class=tabs><i class=on><b>⌂</b>Home</i><i><b>◉</b>Rooms</i><i><b>♪</b>Music</i><i><b>▣</b>Devices</i><i><b>☺</b>Profile</i></div></div>
+<div class=phone><div class=pad><div class=label>Now playing</div><h1>Midnight City</h1><div class=label style=margin-top:6px>M83 · 3 devices</div>
+<div class=knob><div><div class=label>position</div><div style="font-size:34px;font-weight:700;margin-top:6px">1:24</div><div class=label>of 4:03</div></div></div>
+<div class=vu id=v style=margin-top:30px></div>
+<div style="display:flex;gap:10px;margin-top:22px"><div class="btn ghost" style=flex:1>◀◀</div><div class="btn go" style=flex:2>■ Pause</div><div class="btn ghost" style=flex:1>▶▶</div></div></div>
+<div class=tabs><i><b>⌂</b>Home</i><i><b>◉</b>Rooms</i><i class=on><b>♪</b>Music</i><i><b>▣</b>Devices</i><i><b>☺</b>Profile</i></div></div>
+<script>v.innerHTML=Array.from({length:34},(_,i)=>`<span style="animation-delay:${-Math.random()}s"></span>`).join('')</script>

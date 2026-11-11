@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css><style>
+.phone{background:radial-gradient(120% 60% at 20% 0%,#4b1fb8 0%,transparent 55%),radial-gradient(90% 50% at 100% 30%,#0e7fa6 0%,transparent 55%),radial-gradient(80% 40% at 0% 100%,#8b1a7a 0%,transparent 60%),#070a1f}
+.pad{padding:56px 22px 0}
+h1{font-size:30px;font-weight:800;letter-spacing:-.5px}.sub{opacity:.65;font-size:14px;margin-top:4px}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);border-radius:26px;padding:18px;margin-top:16px}
+.hero{height:210px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.bars{position:absolute;top:14px;left:0;right:0;height:110px;display:flex;align-items:center;justify-content:center;gap:5px}
+.bars span{width:6px;border-radius:4px;background:linear-gradient(#22d3ee,#a855f7,#ec4899);animation:b 1.1s ease-in-out infinite;box-shadow:0 0 14px rgba(168,85,247,.7)}
+@keyframes b{0%,100%{height:14px}50%{height:96px}}
+.btn{flex:1;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.p{background:linear-gradient(120deg,#8b5cf6,#3b82f6);box-shadow:0 8px 28px rgba(139,92,246,.5)}.s{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.row{display:flex;gap:12px;margin-top:14px}.dev{display:flex;align-items:center;gap:12px;margin-top:10px}
+.dot{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#22d3ee,#8b5cf6);display:flex;align-items:center;justify-content:center}
+.pill{font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(34,211,238,.16);color:#67e8f9;border:1px solid rgba(34,211,238,.4)}
+.tabs{background:rgba(7,10,31,.7);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.1)}
+.art{width:290px;height:290px;margin:34px auto 0;border-radius:36px;background:conic-gradient(from 200deg,#22d3ee,#8b5cf6,#ec4899,#22d3ee);box-shadow:0 30px 80px rgba(139,92,246,.55);position:relative}
+.art:after{content:"";position:absolute;inset:3px;border-radius:33px;background:radial-gradient(circle at 30% 20%,#2a1670,#0a0d2c)}
+.prog{height:5px;border-radius:5px;background:rgba(255,255,255,.15);margin-top:22px;position:relative}.prog:after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:5px;background:linear-gradient(90deg,#22d3ee,#a855f7)}
+.ctl{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:22px;font-size:26px}.play{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 36px rgba(236,72,153,.5)}
+</style>
+<div class=phone><div class=pad><div class=sub>Good evening</div><h1>SyncBeat</h1>
+<div class="glass hero"><div class=bars id=b></div><div class=sub>Room · Friday Night</div><div style="font-size:20px;font-weight:700;margin:4px 0 12px">3 phones in sync</div><div style="display:flex;gap:12px"><div class="btn p">Create room</div><div class="btn s">Join</div></div></div>
+<div class=glass><div style="display:flex;justify-content:space-between"><b>Nearby devices</b><span class=pill>Excellent · ±4 ms</span></div>
+<div class=dev><div class=dot>📱</div><div><div style="font-weight:600">Aarav’s Pixel</div><div class=sub style="margin:0">Wi-Fi · buffer 92%</div></div></div>
+<div class=dev><div class=dot>📱</div><div><div style="font-weight:600">Mia’s iPhone</div><div class=sub style="margin:0">Wi-Fi · buffer 88%</div></div></div></div></div>
+<div class=tabs><i class=on><b>⌂</b>Home</i><i><b>◉</b>Rooms</i><i><b>♪</b>Music</i><i><b>▣</b>Devices</i><i><b>☺</b>Profile</i></div></div>
+<div class=phone><div class=pad><div class=sub style=text-align:center>Playing in Friday Night</div><div class=art></div>
+<div style="text-align:center;margin-top:26px"><h1 style="font-size:24px">Midnight City</h1><div class=sub>M83 · 3 devices synced</div></div><div class=prog></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;opacity:.6;margin-top:8px"><span>1:24</span><span>4:03</span></div>
+<div class=ctl><span>⇄</span><span>⏮</span><div class=play>▶</div><span>⏭</span><span>↻</span></div></div>
+<div class=tabs><i><b>⌂</b>Home</i><i><b>◉</b>Rooms</i><i class=on><b>♪</b>Music</i><i><b>▣</b>Devices</i><i><b>☺</b>Profile</i></div></div>
+<script>b.innerHTML=Array.from({length:30},(_,i)=>`<span style="animation-delay:${-i*.09}s"></span>`).join('')</script>

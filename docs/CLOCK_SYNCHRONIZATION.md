@@ -1,0 +1,7 @@
+# Clock synchronization
+Each guest probes the host: t1 (guest send), t2 (host receive), t3 (host send), t4 (guest receive). offset = ((t2-t1)+(t3-t4))/2, delay = (t4-t1)-(t3-t2).
+Estimator: last 64 valid samples (max 120 s) -> keep the lowest-delay 30% (queueing delay is what hurts accuracy) -> reject offset outliers (3.5 MAD) -> least-squares line for drift only when there are >=12 samples spanning >=40 s; a fitted drift beyond +-200 ppm is treated as noise and ignored (real crystals are ~100 ppm; found on a real phone where noisy Wi-Fi produced a clamped -300 ppm).
+Reported uncertainty = best round trip / 2 (the unavoidable path-asymmetry bound) + scatter of the kept samples. Tests prove the error is covered by it, including a 6 ms-asymmetric path (3 ms bias, bound >= bias).
+Probe schedule: 150 ms x16 at start, then every 1 s while uncertainty > 8 ms, 5 s until <= 3 ms, 20 s when stable.
+Real measurements (phone<->laptop, Wi-Fi): min RTT 14-17 ms (single samples up to ~570 ms), bound +-6.0-8.5 ms, successive offset estimates within ~0.1 ms. Asymmetric queueing (bulk audio in the host->guest direction) biased early estimates by tens of ms; mitigated by a 96 KB in-flight window, a 3 MB look-ahead and 1 s probing.
+Quality labels come only from measured uncertainty and measured playback error (Excellent <=5 ms/15 ms, Good <=20 ms/40 ms, otherwise Recovering/Unsynchronized). They describe software alignment, not acoustic alignment.
